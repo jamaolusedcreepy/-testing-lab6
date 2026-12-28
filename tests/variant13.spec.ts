@@ -152,7 +152,7 @@ test.describe('Термокружка',()=>{
     await login(p);
     await test.step('Сверить каталог и карточку до покупки',()=>product(p,3,info,'04-before'));
     await test.step('Купить одну кружку за 1 800 ₽ с доставкой',()=>buy(p,1));
-    expect((await api(request,'/products/'+id)).stock).toBe(1);
+    expect((await api(request,'/products/'+id)).stock).toBe(2);
     await test.step('Сверить каталог и карточку после покупки',()=>product(p,2,info,'04-after'));
   });
 
